@@ -3,6 +3,7 @@
 Duas fases, para caber na memória (e5 + cross-encoder; depois o LLM):
   python eval/real/run_generation.py --retrieve    # grava eval/real/hits_cache.json
   python eval/real/run_generation.py --generate    # carrega o LLM local e grava eval/real/results_generation.json
+  python eval/real/run_generation.py --generate --gemini   # igual, com o Gemini (grava results_generation_gemini.json)
 Métricas (só split test e test2): resposta correta (a chave esperada aparece), citação válida, ancoragem lexical e
 recusa correta fora do escopo. Os resultados valem para o modelo local usado, NÃO para um LLM de fronteira.
 """
@@ -45,15 +46,16 @@ def retrieve() -> None:
     print(f"{len(out)} perguntas; com contexto: {sum(bool(v) for v in out.values())}")
 
 
-def generate() -> None:
+def generate(gemini: bool = False) -> None:
     from rag_cambio.ingest import Chunk
-    from rag_cambio.llm import NOT_FOUND_MARKER, LocalGenerator
+    from rag_cambio.llm import NOT_FOUND_MARKER, GeminiGenerator, LocalGenerator
     from rag_cambio.metrics import bootstrap_ci, citation_validity, groundedness
     from rag_cambio.retriever import Hit
 
     qs = {q["id"]: q for q in json.loads((HERE / "questions.json").read_text(encoding="utf-8"))}
     cache = json.loads(CACHE.read_text(encoding="utf-8"))
-    gen = LocalGenerator()
+    gen = GeminiGenerator() if gemini else LocalGenerator()
+    out_name = "results_generation_gemini.json" if gemini else "results_generation.json"
     rows = []
     for qid, hits_raw in cache.items():
         q = qs[qid]
@@ -75,7 +77,7 @@ def generate() -> None:
     oos = [r for r in rows if r["type"] == "out_of_scope"]
     keyed = [r for r in inn if "key_ok" in r]
     summary = {
-        "modelo": gen.model.config._name_or_path,
+        "modelo": gen.model if gemini else gen.model.config._name_or_path,
         "n_in_scope": len(inn), "n_out_of_scope": len(oos), "n_com_chave": len(keyed),
         "resposta_correta_com_chave": bootstrap_ci([float(r["key_ok"]) for r in keyed]) if keyed else None,
         "recuperou_contexto_no_escopo": float(np.mean([r["gate_accepted"] for r in inn])),
@@ -84,7 +86,7 @@ def generate() -> None:
         "recusa_correta_fora_do_escopo": float(np.mean([(not r["gate_accepted"]) or r.get("refused_by_llm", False) for r in oos])),
         "segundos_por_resposta": float(np.mean([r["seconds"] for r in rows if "seconds" in r])),
     }
-    (HERE / "results_generation.json").write_text(json.dumps({"summary": summary, "rows": rows}, ensure_ascii=False, indent=1), encoding="utf-8")
+    (HERE / out_name).write_text(json.dumps({"summary": summary, "rows": rows}, ensure_ascii=False, indent=1), encoding="utf-8")
     print(json.dumps(summary, ensure_ascii=False, indent=1))
 
 
@@ -92,8 +94,9 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--retrieve", action="store_true")
     ap.add_argument("--generate", action="store_true")
+    ap.add_argument("--gemini", action="store_true", help="gera com o Gemini (GEMINI_API_KEY) em vez do modelo local")
     a = ap.parse_args()
     if a.retrieve:
         retrieve()
     if a.generate:
-        generate()
+        generate(a.gemini)
