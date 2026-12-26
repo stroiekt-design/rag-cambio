@@ -25,3 +25,25 @@ def semantic_pipeline(docs_dir="docs", **kw):
     from .pipeline import RagPipeline
 
     return RagPipeline(docs_dir, reranker=fastembed_reranker(), rerank_min=DEFAULT_RERANK_MIN, **kw)
+
+
+def corpus_real_pipeline(docs_dir="docs_bcb", generator=None, **kw):
+    """Perfil medido em documentos reais (eval/real): e5-large com título + cross-encoder; o score do cross-encoder também filtra.
+
+    O limiar `REAL_RERANK_MIN` foi escolhido só no conjunto dev de `eval/real` (ver documentacao/RESULTADOS_CORPUS_REAL.md).
+    """
+    from .dense import e5_encoders
+    from .ingest import build_chunks
+    from .pipeline import RagPipeline
+    from .retriever import Retriever
+
+    passages, queries = e5_encoders()
+    retriever = Retriever(
+        build_chunks(docs_dir), method="dense", dense_encoder=passages, dense_query_encoder=queries, context_title=True,
+        reranker=fastembed_reranker(), rerank_top=10, rerank_min=REAL_RERANK_MIN,
+    )
+    return RagPipeline(docs_dir, generator=generator, retriever=retriever, **kw)
+
+
+# Limiar do filtro no corpus real: preenchido por eval/real/run_real.py (valor do dev). Valor do dev em eval/real (-2.10).
+REAL_RERANK_MIN = -2.1

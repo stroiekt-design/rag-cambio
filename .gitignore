@@ -7,3 +7,8 @@ venv/
 .pytest_cache/
 .streamlit/secrets.toml
 eval/last_results.json
+
+# corpus real: gerado por scripts/build_corpus.py (não versionado)
+docs_bcb/
+.cache_pdf/
+eval/real/hits_cache.json

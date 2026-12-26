@@ -49,10 +49,14 @@ class RagPipeline:
         reranker=None,
         rerank_min: float | None = None,
         recursive: bool = False,
+        retriever: Retriever | None = None,
     ):
-        if method not in METHODS:
+        """`retriever` permite injetar um índice já montado (ex.: denso com e5); ele define o método de busca."""
+        if retriever is not None:
+            method = retriever.method
+        elif method not in METHODS:
             raise ValueError(f"método inválido: {method!r}. Use um de {METHODS}.")
-        self.retriever = Retriever(build_chunks(docs_dir, recursive=recursive), method=method, reranker=reranker, rerank_min=rerank_min)
+        self.retriever = retriever or Retriever(build_chunks(docs_dir, recursive=recursive), method=method, reranker=reranker, rerank_min=rerank_min)
         self.method = method
         self.mmr_lambda = mmr_lambda
         self.generator = generator or get_generator()

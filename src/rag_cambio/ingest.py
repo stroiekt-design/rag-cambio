@@ -16,6 +16,7 @@ class Chunk:
     source: str  # nome do arquivo de origem
     section: str  # título da seção dentro do arquivo
     text: str
+    title: str = ""  # título do documento (primeiro `# `); dá contexto ao indexar trechos de seções genéricas
 
 
 def split_sections(markdown: str) -> list[tuple[str, str]]:
@@ -93,9 +94,11 @@ def chunk_document(source: str, markdown: str, max_chars: int = 700, first_id: i
     """Transforma um documento em chunks, um ou mais por seção."""
     chunks: list[Chunk] = []
     next_id = first_id
+    title_match = re.search(r"^# (.+)$", markdown, flags=re.M)
+    doc_title = title_match.group(1).strip() if title_match else ""
     for section, body in split_sections(markdown):
         for piece in _split_long(body, max_chars):
-            chunks.append(Chunk(id=next_id, source=source, section=section, text=piece))
+            chunks.append(Chunk(id=next_id, source=source, section=section, text=piece, title=doc_title))
             next_id += 1
     return chunks
 

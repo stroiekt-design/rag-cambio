@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import os
 import re
-from typing import Protocol
+from typing import Any, Protocol
 
 from .retriever import Hit, analyze
 
@@ -117,6 +117,32 @@ class ExtractiveGenerator:
             if best:
                 lines.append(f"- {best} [{n}]")
         return "\n".join(lines)
+
+
+class LocalGenerator:
+    """LLM local open-weight (Qwen2.5-Instruct via transformers, CPU, sem chave). Qualidade de modelo pequeno:
+    serve para medir o pipeline e rodar offline, não para representar um LLM de fronteira."""
+
+    mode = "local"
+
+    def __init__(self, model: str | None = None, max_new_tokens: int = 220):
+        import torch
+        from transformers import AutoModelForCausalLM, AutoTokenizer
+
+        name: str = model or os.getenv("RAG_LOCAL_MODEL") or "Qwen/Qwen2.5-1.5B-Instruct"
+        self.tokenizer = AutoTokenizer.from_pretrained(name)
+        self.model = AutoModelForCausalLM.from_pretrained(name, torch_dtype=torch.bfloat16)
+        self.model.eval()
+        self.max_new_tokens = max_new_tokens
+        self._torch = torch
+
+    def generate(self, question: str, hits: list[Hit]) -> str:
+        messages = [{"role": "system", "content": SYSTEM_PROMPT}, {"role": "user", "content": build_user_prompt(question, hits)}]
+        ids: Any = self.tokenizer.apply_chat_template(messages, add_generation_prompt=True, return_tensors="pt", return_dict=True)
+        with self._torch.no_grad():
+            out: Any = self.model.generate(**ids, max_new_tokens=self.max_new_tokens, do_sample=False)
+        text: Any = self.tokenizer.decode(out[0][ids["input_ids"].shape[1] :], skip_special_tokens=True)
+        return str(text).strip()
 
 
 def get_generator() -> Generator:

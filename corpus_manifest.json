@@ -1,0 +1,32 @@
+[
+ {
+  "slug": "lei_14286_2021",
+  "url": "https://www2.camara.leg.br/legin/fed/lei/2021/lei-14286-29-dezembro-2021-792180-normaatualizada-pl.pdf",
+  "sha256_md": "03641f0cdd302a10821ca1feb6b4fcaf0454791deded9d53a60c3d699cee7ca1",
+  "secoes": 30
+ },
+ {
+  "slug": "voto_bcb_241_2022",
+  "url": "https://normativos.bcb.gov.br/Votos/BCB/2022241/Voto_do_BC_241_2022.pdf",
+  "sha256_md": "96b02c2c07ff42541c5798ec0fd9bd80bc8a80b85ce4029e4242bc9dbe6bcd84",
+  "secoes": 111
+ },
+ {
+  "slug": "bcb_simplificacao_cambio",
+  "url": "https://www.bcb.gov.br/content/estabilidadefinanceira/politica_cambial/texto_tecnico/Medidas_Simplificacao_Area_de_Cambio.pdf",
+  "sha256_md": "01f91304b143956ae057ff6bb73e25f36aa75c2fb25a1b40423c7c21f2da9644",
+  "secoes": 13
+ },
+ {
+  "slug": "bcb_enaex_lei_cambial",
+  "url": "https://www.bcb.gov.br/conteudo/home-ptbr/TextosApresentacoes/Lei%20Cambial%20-%20ENAEX%20-18.11.pdf",
+  "sha256_md": "d420f701131039015cd6058cc00d4e2511474a0368f263055ab403cde44200c7",
+  "secoes": 12
+ },
+ {
+  "slug": "bcb_500_dias_lei_cambial",
+  "url": "https://www.bcb.gov.br/conteudo/home-ptbr/TextosApresentacoes/Apontamentos_RCN_Nova_Lei_Cambial_8_5_2024.pdf",
+  "sha256_md": "b417aeba9da1cc46c4ef4a57622401128d2b11c6183620655cadefcdc4fe3916",
+  "secoes": 5
+ }
+]
