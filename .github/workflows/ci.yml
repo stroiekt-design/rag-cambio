@@ -1,0 +1,18 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[dev,api]"
+      - run: pip install pip-audit && pip-audit --skip-editable || true  # informativo; falhas viram issue, não bloqueiam
+      - run: ruff check .
+      - run: mypy src
+      - run: pip install pytest-cov && pytest -q --cov=src --cov-fail-under=70
+      - run: python eval/run_eval.py
+      - name: Build da imagem Docker
+        run: docker build -t rag-cambio .
