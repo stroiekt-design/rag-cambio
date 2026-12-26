@@ -4,11 +4,13 @@
 
 ## ⚡ Em 30 segundos
 
-- **Problema:** assistentes de IA inventam respostas. Este sistema responde **só com base em documentos**, cita a fonte de cada afirmação e **recusa** o que não está na base.
-- **Resultado (conjunto de teste, 65 perguntas no escopo + 15 fora do escopo):** o melhor perfil coloca o trecho certo em 1º lugar em **86%** das perguntas (Hit@1 0,862), aceita **95%** das perguntas legítimas e recusa **87%** das que estão fora do escopo.
-- **Limite:** a base tem 13 documentos escritos pelo autor. Os números mostram que o método funciona e foi medido com rigor, não o desempenho em um corpus real de empresa.
+- **Problema:** assistentes de IA inventam respostas. Este sistema responde **só com base em documentos**, cita a fonte e **recusa** o que não está na base.
+- **Medido em documentos reais:** 403 trechos de normas públicas do Banco Central e da Lei 14.286/2021. Em 47 perguntas separadas (nunca usadas para ajustar nada), o trecho certo fica em 1º lugar em **68%** (Hit@1 0,68) e entre os 5 primeiros em **94%**, contra 23% e 66% do perfil anterior (BM25 + LSA). A melhora vem de embeddings e5, do título no índice e de um cross-encoder, e é estatisticamente significativa (diferença pareada de MRR +0,44, IC95% não cruza zero).
+- **Geração, sem chave de API:** com um LLM local de 1,5 B, 86% das respostas objetivas saem corretas (18 de 21) e 94% das perguntas fora do escopo são recusadas. O modelo cita no formato pedido em só 16% das respostas: é o ponto fraco a resolver com um modelo maior.
+- **O que mudou na avaliação:** o 0,86 de Hit@1 que este README mostrava vinha de 13 documentos escritos pelo autor e estava inflado. Em documentos reais o melhor é 0,68. Os dois resultados ficam registrados abaixo.
+- **Limites:** perguntas escritas pelo autor, não por terceiros; intervalos de confiança largos (n = 47); nenhum modelo de fronteira foi medido; sem tráfego real.
 - **Rodar sem chave de API:** `pip install -e ".[app,dev]" && python -m rag_cambio.cli "Como é calculada a PTAX?"`
-- **O que o projeto demonstra:** busca híbrida (BM25 + LSA), avaliação com dev e teste separados, intervalos de confiança, ablação, defesa contra injeção de prompt, CI e Docker.
+- **Reproduzir o corpus real:** `python scripts/build_corpus.py && python eval/real/run_real.py` (detalhes em [`documentacao/RESULTADOS_CORPUS_REAL.md`](documentacao/RESULTADOS_CORPUS_REAL.md)).
 
 Assistente de perguntas e respostas sobre o **mercado de câmbio brasileiro** que responde **somente com base em documentos**, cita a fonte de cada afirmação e **recusa** quando a resposta não está na base.
 
