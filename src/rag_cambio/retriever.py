@@ -100,6 +100,8 @@ class Retriever:
         reranker: Callable[[str, list[str]], list[float]] | None = None,
         rerank_top: int = 10,
         rerank_min: float | None = None,
+        context_title: bool = False,
+        dense_query_encoder: Callable[[list[str]], np.ndarray] | None = None,
     ):
         if not chunks:
             raise ValueError("É preciso ao menos um chunk para criar o índice.")
@@ -111,6 +113,7 @@ class Retriever:
         self.rrf_k = rrf_k
         self.hybrid_members = hybrid_members
         self._encoder = dense_encoder
+        self._query_encoder = dense_query_encoder or dense_encoder  # modelos assimétricos (e5) usam prefixos distintos
         self.reranker = reranker  # cross-encoder opcional: reordena os `rerank_top` melhores candidatos
         self.rerank_top = rerank_top
         self._reranked: set[int] = set()
@@ -118,7 +121,9 @@ class Retriever:
         if (method == "dense" or "dense" in hybrid_members) and dense_encoder is None:
             raise ValueError("o método 'dense' exige `dense_encoder` (ex.: rag_cambio.dense.fastembed_encoder())")
 
-        texts = [f"{c.section}. {c.section}. {c.text}" for c in chunks]
+        self.context_title = context_title  # inclui o título do documento no texto indexado (BM25, TF-IDF, denso)
+        prefix = (lambda c: f"{c.title}. ") if context_title else (lambda c: "")
+        texts = [f"{prefix(c)}{c.section}. {c.section}. {c.text}" for c in chunks]
 
         # --- TF-IDF (unigramas + bigramas) ---
         self._vectorizer = TfidfVectorizer(analyzer=_with_bigrams, sublinear_tf=True)
@@ -175,7 +180,9 @@ class Retriever:
     def _dense_scores(self, query: str) -> np.ndarray:
         if self._encoder is None or self._dense_emb is None:
             raise ValueError("método 'dense' indisponível: nenhum encoder configurado")
-        q = l2_normalize(np.asarray(self._encoder([query])))
+        encode = self._query_encoder
+        assert encode is not None
+        q = l2_normalize(np.asarray(encode([query])))
         return (self._dense_emb @ q.ravel()).ravel()
 
     def scores(self, query: str, method: str) -> np.ndarray:
@@ -248,7 +255,7 @@ class Retriever:
             candidates = self._mmr(candidates, k, mmr_lambda)
 
         hits: list[Hit] = []
-        semantic_gate = self.reranker is not None and self.rerank_min is not None and method in (None, "hybrid") and mmr_lambda is None
+        semantic_gate = self.reranker is not None and self.rerank_min is not None and method in (None, "hybrid", "dense") and mmr_lambda is None
         for index, rank_score in candidates:
             coverage = self._coverage(query_tokens, index)
             if semantic_gate:  # cross-encoder entende paráfrase; só os itens reranqueados têm score comparável
