@@ -7,8 +7,9 @@
 - **Problema:** assistentes de IA inventam respostas. Este sistema responde **só com base em documentos**, cita a fonte e **recusa** o que não está na base.
 - **Medido em documentos reais:** 403 trechos de normas públicas do Banco Central e da Lei 14.286/2021. Em 47 perguntas separadas (nunca usadas para ajustar nada), o trecho certo fica em 1º lugar em **68%** (Hit@1 0,68) e entre os 5 primeiros em **94%**, contra 23% e 66% do perfil anterior (BM25 + LSA). A melhora vem de embeddings e5, do título no índice e de um cross-encoder, e é estatisticamente significativa (diferença pareada de MRR +0,44, IC95% não cruza zero).
 - **Geração, sem chave de API:** com um LLM local de 1,5 B, 86% das respostas objetivas saem corretas (18 de 21) e 94% das perguntas fora do escopo são recusadas. O modelo cita no formato pedido em só 16% das respostas: é o ponto fraco a resolver com um modelo maior.
+- **Geração com um modelo maior (Gemini 3.1 Flash Lite, plano gratuito):** nas mesmas 63 perguntas, 95% das respostas objetivas corretas (20 de 21), citação válida em 98% das respostas (contra 16% do modelo local), 100% de recusa correta fora do escopo, 7,1 s por resposta. É um modelo pequeno e rápido, não o Claude; n pequeno (IC 95% 86–100% nas objetivas).
 - **O que mudou na avaliação:** o 0,86 de Hit@1 que este README mostrava vinha de 13 documentos escritos pelo autor e estava inflado. Em documentos reais o melhor é 0,68. Os dois resultados ficam registrados abaixo.
-- **Limites:** perguntas escritas pelo autor, não por terceiros; intervalos de confiança largos (n = 47); nenhum modelo de fronteira foi medido; sem tráfego real.
+- **Limites:** perguntas escritas pelo autor, não por terceiros; intervalos de confiança largos (n = 47); nenhum modelo de fronteira (nem o Claude) foi medido; sem tráfego real.
 - **Rodar sem chave de API:** `pip install -e ".[app,dev]" && python -m rag_cambio.cli "Como é calculada a PTAX?"`
 - **Reproduzir o corpus real:** `python scripts/build_corpus.py && python eval/real/run_real.py` (detalhes em [`documentacao/RESULTADOS_CORPUS_REAL.md`](documentacao/RESULTADOS_CORPUS_REAL.md)).
 
@@ -100,7 +101,7 @@ ruff check . && mypy src                                       # estilo e tipos
 uvicorn rag_cambio.api:app                                     # API: GET /health, POST /ask (pip install -e ".[api]")
 ```
 
-Com `ANTHROPIC_API_KEY`, o Claude escreve as respostas (`RAG_MODEL` troca o modelo); sem ela, o modo offline devolve as frases mais relevantes dos trechos.
+Com `ANTHROPIC_API_KEY`, o Claude escreve as respostas (`RAG_MODEL` troca o modelo); sem ela, com `GEMINI_API_KEY` (chave gratuita do Google AI Studio) o Gemini escreve as respostas (`RAG_GEMINI_MODEL` troca o modelo; avaliação: `python eval/real/run_generation.py --generate --gemini`); sem nenhuma das duas, o modo offline devolve as frases mais relevantes dos trechos.
 
 ## Use com os documentos da sua empresa
 
@@ -130,7 +131,7 @@ Build e execução foram testados de verdade (não só escritos): `GET /health` 
 - O LSA com 49 trechos é um espaço semântico modesto. A busca densa multilíngue (`eval/run_dense.py`, `documentacao/RESULTADOS_DENSO.md`) sozinha é pior que o híbrido (MRR 0,728 contra 0,849 no teste de 65) e somada a ele não muda nada (+0,003, IC inclui zero). O cross-encoder (`eval/run_rerank.py`, `run_gate.py`) é a melhoria que se sustenta.
 - Perguntas em inglês ou espanhol são recusadas com uma mensagem de idioma (heurística de palavras funcionais, `lang.py`), pois a base e o portão de relevância são em português.
 - Logs estruturados em JSON (stderr) por consulta: latência, recusa, nº de citações, método.
-- A qualidade das respostas escritas pelo Claude não foi medida (sem chave de API no desenvolvimento). `eval/run_eval.py` mede isso quando a chave está disponível.
+- A qualidade das respostas escritas pelo Claude não foi medida (sem chave da Anthropic no desenvolvimento). `eval/run_eval.py` mede isso quando a chave está disponível. A geração foi medida com o Gemini 3.1 Flash Lite e com um Qwen local de 1,5 B, sobre perguntas escritas por mim e n pequeno; o único erro do Gemini com resposta esperada (r08) ocorreu porque o trecho recuperado não nomeava a autoridade.
 - Os documentos são **resumos didáticos** e não substituem a regulamentação oficial do Banco Central.
 
 ## Estrutura
