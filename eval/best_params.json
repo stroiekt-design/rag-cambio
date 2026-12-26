@@ -1,0 +1,22 @@
+{
+  "bm25": {
+    "k1": 2.0,
+    "b": 0.6,
+    "dev_mrr": 0.9245
+  },
+  "lsa": {
+    "dims": 16,
+    "dev_mrr": 0.9844
+  },
+  "rrf": {
+    "k": 60,
+    "dev_mrr": 0.9844
+  },
+  "gate": {
+    "min_score": 0.05,
+    "min_coverage": 0.6,
+    "accept_in_scope": 0.875,
+    "refuse_oos": 1.0,
+    "balanced": 0.938
+  }
+}
