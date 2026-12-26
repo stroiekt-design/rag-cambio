@@ -1,0 +1,17 @@
+# Subida local/produção simples:  RAG_API_KEYS=minha-chave docker compose up --build
+services:
+  api:
+    build: .
+    image: rag-cambio:latest
+    ports: ["8000:8000"]
+    environment:
+      RAG_DOCS: /app/docs
+      RAG_API_KEYS: ${RAG_API_KEYS:-}      # vazio = sem autenticação (só desenvolvimento)
+      RAG_RATE_LIMIT: ${RAG_RATE_LIMIT:-60}  # requisições/min por cliente
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 1g
+    pids_limit: 256
+    restart: unless-stopped
