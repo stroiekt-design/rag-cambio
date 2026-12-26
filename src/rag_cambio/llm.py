@@ -100,6 +100,55 @@ class AnthropicGenerator:
         return "".join(b.text for b in message.content if getattr(b, "type", "") == "text").strip()
 
 
+class GeminiGenerator:
+    """Gemini via API REST do Google AI Studio (plano gratuito; GEMINI_API_KEY). Só biblioteca padrão.
+    Os resultados valem para o modelo usado, não para o Claude."""
+
+    mode = "gemini"
+
+    def __init__(self, model: str | None = None, max_tokens: int = 600, min_interval: float = 4.0):
+        self.key = os.environ.get("GEMINI_API_KEY", "")
+        if not self.key:
+            raise RuntimeError("Defina GEMINI_API_KEY (chave do Google AI Studio).")
+        self.model = model or os.getenv("RAG_GEMINI_MODEL", "gemini-3.1-flash-lite")
+        self.max_tokens = max_tokens
+        self.min_interval = min_interval
+        self._last = 0.0
+
+    def generate(self, question: str, hits: list[Hit]) -> str:
+        import json
+        import time
+        import urllib.error
+        import urllib.request
+
+        body = {
+            "systemInstruction": {"parts": [{"text": SYSTEM_PROMPT}]},
+            "contents": [{"role": "user", "parts": [{"text": build_user_prompt(question, hits)}]}],
+            "generationConfig": {"temperature": 0, "maxOutputTokens": self.max_tokens},
+        }
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{self.model}:generateContent"
+        last = ""
+        for attempt in range(8):
+            time.sleep(max(0.0, self.min_interval - (time.monotonic() - self._last)))
+            self._last = time.monotonic()
+            req = urllib.request.Request(url, data=json.dumps(body).encode(), method="POST",
+                                         headers={"Content-Type": "application/json", "x-goog-api-key": self.key})
+            try:
+                with urllib.request.urlopen(req, timeout=90) as r:
+                    data = json.loads(r.read())
+                parts = ((data.get("candidates") or [{}])[0].get("content") or {}).get("parts", [])
+                return "".join(p.get("text", "") for p in parts if not p.get("thought")).strip()
+            except urllib.error.HTTPError as e:
+                last = f"HTTP {e.code}"
+                if e.code not in (429, 500, 503):
+                    raise RuntimeError(last) from None
+                time.sleep(min(60, 5 * 2**attempt))
+            except (urllib.error.URLError, TimeoutError) as e:
+                last = str(e)
+                time.sleep(5)
+        raise RuntimeError(f"Gemini indisponível: {last}")
+
+
 class ExtractiveGenerator:
     """Modo offline: devolve as frases dos trechos que mais se parecem com a pergunta."""
 
@@ -146,7 +195,9 @@ class LocalGenerator:
 
 
 def get_generator() -> Generator:
-    """Claude se houver ANTHROPIC_API_KEY; caso contrário, o modo offline."""
+    """Claude se houver ANTHROPIC_API_KEY, senão Gemini se houver GEMINI_API_KEY; caso contrário, o modo offline."""
     if os.getenv("ANTHROPIC_API_KEY"):
         return AnthropicGenerator()
+    if os.getenv("GEMINI_API_KEY"):
+        return GeminiGenerator()
     return ExtractiveGenerator()
