@@ -2,6 +2,14 @@
 
 [![CI](https://github.com/stroiekt-design/rag-cambio/actions/workflows/ci.yml/badge.svg)](https://github.com/stroiekt-design/rag-cambio/actions)
 
+## ⚡ Em 30 segundos
+
+- **Problema:** assistentes de IA inventam respostas. Este sistema responde **só com base em documentos**, cita a fonte de cada afirmação e **recusa** o que não está na base.
+- **Resultado (conjunto de teste, 65 perguntas no escopo + 15 fora do escopo):** o melhor perfil coloca o trecho certo em 1º lugar em **86%** das perguntas (Hit@1 0,862), aceita **95%** das perguntas legítimas e recusa **87%** das que estão fora do escopo.
+- **Limite:** a base tem 13 documentos escritos pelo autor. Os números mostram que o método funciona e foi medido com rigor, não o desempenho em um corpus real de empresa.
+- **Rodar sem chave de API:** `pip install -e ".[app,dev]" && python -m rag_cambio.cli "Como é calculada a PTAX?"`
+- **O que o projeto demonstra:** busca híbrida (BM25 + LSA), avaliação com dev e teste separados, intervalos de confiança, ablação, defesa contra injeção de prompt, CI e Docker.
+
 Assistente de perguntas e respostas sobre o **mercado de câmbio brasileiro** que responde **somente com base em documentos**, cita a fonte de cada afirmação e **recusa** quando a resposta não está na base.
 
 O foco do projeto é a **engenharia de avaliação** de um sistema RAG: busca híbrida (BM25 + LSA com fusão por RRF), divisão dev/teste, intervalos de confiança por bootstrap, ablação de componentes, análise de erros, métricas de ancoragem e testes de segurança contra injeção indireta de prompt.
