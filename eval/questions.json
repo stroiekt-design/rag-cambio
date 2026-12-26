@@ -1,0 +1,1274 @@
+[
+ {
+  "id": "q01",
+  "split": "dev",
+  "type": "in_scope",
+  "question": "O que significa a taxa de câmbio do dólar?",
+  "source": "01_mercado_de_cambio_basico.md",
+  "section": "O que é câmbio",
+  "keywords": [
+   "reais"
+  ]
+ },
+ {
+  "id": "q02",
+  "split": "dev",
+  "type": "in_scope",
+  "question": "Por que a cotação de venda é maior que a de compra?",
+  "source": "01_mercado_de_cambio_basico.md",
+  "section": "Cotação de compra e cotação de venda",
+  "keywords": [
+   "maior"
+  ]
+ },
+ {
+  "id": "q03",
+  "split": "dev",
+  "type": "in_scope",
+  "question": "Em que se diferenciam o mercado entre bancos e o atendimento a clientes finais?",
+  "source": "01_mercado_de_cambio_basico.md",
+  "section": "Mercado interbancário e mercado de varejo",
+  "keywords": [
+   "interbancário"
+  ]
+ },
+ {
+  "id": "q04",
+  "split": "test",
+  "type": "in_scope",
+  "question": "Quanto tempo leva para uma operação à vista ser liquidada?",
+  "source": "01_mercado_de_cambio_basico.md",
+  "section": "Prazo de liquidação",
+  "keywords": [
+   "D+2"
+  ]
+ },
+ {
+  "id": "q05",
+  "split": "test",
+  "type": "in_scope",
+  "question": "Como a instituição ganha dinheiro entre comprar e vender moeda?",
+  "source": "01_mercado_de_cambio_basico.md",
+  "section": "Cotação de compra e cotação de venda",
+  "keywords": [
+   "diferença"
+  ]
+ },
+ {
+  "id": "q06",
+  "split": "dev",
+  "type": "in_scope",
+  "question": "Quem divulga a taxa de referência do dólar usada em contratos?",
+  "source": "02_ptax.md",
+  "section": "O que é a PTAX",
+  "keywords": [
+   "Banco Central"
+  ]
+ },
+ {
+  "id": "q07",
+  "split": "dev",
+  "type": "in_scope",
+  "question": "Como o Banco Central chega ao valor da PTAX de fechamento?",
+  "source": "02_ptax.md",
+  "section": "Como é calculada",
+  "keywords": [
+   "quatro",
+   "média"
+  ]
+ },
+ {
+  "id": "q08",
+  "split": "dev",
+  "type": "in_scope",
+  "question": "A PTAX tem taxa de compra e de venda?",
+  "source": "02_ptax.md",
+  "section": "Taxa de compra e taxa de venda da PTAX",
+  "keywords": [
+   "compra",
+   "venda"
+  ]
+ },
+ {
+  "id": "q09",
+  "split": "test",
+  "type": "in_scope",
+  "question": "Em contratos de derivativos, qual taxa costuma servir de base para liquidar?",
+  "source": "02_ptax.md",
+  "section": "Uso prático",
+  "keywords": [
+   "PTAX"
+  ]
+ },
+ {
+  "id": "q10",
+  "split": "dev",
+  "type": "in_scope",
+  "question": "O que é spread cambial?",
+  "source": "03_spread_e_precificacao.md",
+  "section": "O que é spread cambial",
+  "keywords": [
+   "diferença"
+  ]
+ },
+ {
+  "id": "q11",
+  "split": "dev",
+  "type": "in_scope",
+  "question": "Quais custos formam o preço final que o cliente paga na operação?",
+  "source": "03_spread_e_precificacao.md",
+  "section": "O que compõe o preço final",
+  "keywords": [
+   "IOF"
+  ]
+ },
+ {
+  "id": "q12",
+  "split": "dev",
+  "type": "in_scope",
+  "question": "Por que clientes grandes conseguem spread menor?",
+  "source": "03_spread_e_precificacao.md",
+  "section": "Fatores que influenciam o spread",
+  "keywords": [
+   "escala"
+  ]
+ },
+ {
+  "id": "q13",
+  "split": "test",
+  "type": "in_scope",
+  "question": "Como comparar a taxa oferecida pelo banco com o mercado?",
+  "source": "03_spread_e_precificacao.md",
+  "section": "Negociação da taxa",
+  "keywords": [
+   "referência"
+  ]
+ },
+ {
+  "id": "q14",
+  "split": "test",
+  "type": "in_scope",
+  "question": "O spread sobe quando o mercado está muito instável?",
+  "source": "03_spread_e_precificacao.md",
+  "section": "Fatores que influenciam o spread",
+  "keywords": [
+   "volatilidade"
+  ]
+ },
+ {
+  "id": "q15",
+  "split": "dev",
+  "type": "in_scope",
+  "question": "O que faz um correspondente cambial?",
+  "source": "04_correspondentes_cambiais.md",
+  "section": "Quem é o correspondente cambial",
+  "keywords": [
+   "instituição autorizada"
+  ]
+ },
+ {
+  "id": "q16",
+  "split": "dev",
+  "type": "in_scope",
+  "question": "Quem responde pelas operações feitas pelo correspondente?",
+  "source": "04_correspondentes_cambiais.md",
+  "section": "Responsabilidade da instituição contratante",
+  "keywords": [
+   "instituição autorizada"
+  ]
+ },
+ {
+  "id": "q17",
+  "split": "dev",
+  "type": "in_scope",
+  "question": "Como o correspondente recebe as cotações para oferecer ao cliente?",
+  "source": "04_correspondentes_cambiais.md",
+  "section": "Precificação para correspondentes",
+  "keywords": [
+   "cotações"
+  ]
+ },
+ {
+  "id": "q18",
+  "split": "test",
+  "type": "in_scope",
+  "question": "O correspondente pode praticar taxas diferentes das autorizadas?",
+  "source": "04_correspondentes_cambiais.md",
+  "section": "Cuidados do correspondente",
+  "keywords": [
+   "não"
+  ]
+ },
+ {
+  "id": "q19",
+  "split": "dev",
+  "type": "in_scope",
+  "question": "Quais informações aparecem no contrato de câmbio?",
+  "source": "05_contrato_de_cambio_e_documentacao.md",
+  "section": "O que é o contrato de câmbio",
+  "keywords": [
+   "taxa",
+   "moeda"
+  ]
+ },
+ {
+  "id": "q20",
+  "split": "dev",
+  "type": "in_scope",
+  "question": "Por que é importante informar a natureza da operação?",
+  "source": "05_contrato_de_cambio_e_documentacao.md",
+  "section": "Natureza da operação",
+  "keywords": [
+   "controle"
+  ]
+ },
+ {
+  "id": "q21",
+  "split": "dev",
+  "type": "in_scope",
+  "question": "Que verificação o banco faz sobre quem é o cliente e de onde vem o dinheiro?",
+  "source": "05_contrato_de_cambio_e_documentacao.md",
+  "section": "Conheça seu cliente e origem dos recursos",
+  "keywords": [
+   "origem"
+  ]
+ },
+ {
+  "id": "q22",
+  "split": "test",
+  "type": "in_scope",
+  "question": "Que papéis o cliente pode ter que apresentar, como invoice?",
+  "source": "05_contrato_de_cambio_e_documentacao.md",
+  "section": "Documentos comuns",
+  "keywords": [
+   "fatura"
+  ]
+ },
+ {
+  "id": "q23",
+  "split": "dev",
+  "type": "in_scope",
+  "question": "O que é a Lei 14.286?",
+  "source": "06_marco_legal_do_cambio.md",
+  "section": "Lei do novo marco cambial",
+  "keywords": [
+   "marco"
+  ]
+ },
+ {
+  "id": "q24",
+  "split": "dev",
+  "type": "in_scope",
+  "question": "Quem detalha as regras da lei do câmbio?",
+  "source": "06_marco_legal_do_cambio.md",
+  "section": "Quem regulamenta",
+  "keywords": [
+   "Conselho Monetário"
+  ]
+ },
+ {
+  "id": "q25",
+  "split": "test",
+  "type": "in_scope",
+  "question": "Que tipos de empresas podem fazer câmbio legalmente?",
+  "source": "06_marco_legal_do_cambio.md",
+  "section": "Instituições autorizadas",
+  "keywords": [
+   "autorizadas"
+  ]
+ },
+ {
+  "id": "q26",
+  "split": "test",
+  "type": "in_scope",
+  "question": "Este material substitui a norma oficial?",
+  "source": "06_marco_legal_do_cambio.md",
+  "section": "Aviso",
+  "keywords": [
+   "didático"
+  ]
+ },
+ {
+  "id": "q27",
+  "split": "dev",
+  "type": "in_scope",
+  "question": "O que é risco cambial para um importador?",
+  "source": "07_risco_cambial_e_hedge.md",
+  "section": "O que é risco cambial",
+  "keywords": [
+   "dólar"
+  ]
+ },
+ {
+  "id": "q28",
+  "split": "dev",
+  "type": "in_scope",
+  "question": "Para que serve fazer hedge?",
+  "source": "07_risco_cambial_e_hedge.md",
+  "section": "O que é hedge",
+  "keywords": [
+   "proteção"
+  ]
+ },
+ {
+  "id": "q29",
+  "split": "dev",
+  "type": "in_scope",
+  "question": "Quais instrumentos existem para se proteger do dólar?",
+  "source": "07_risco_cambial_e_hedge.md",
+  "section": "Instrumentos de hedge",
+  "keywords": [
+   "NDF"
+  ]
+ },
+ {
+  "id": "q30",
+  "split": "test",
+  "type": "in_scope",
+  "question": "Por que o dólar a termo não é igual ao dólar à vista?",
+  "source": "07_risco_cambial_e_hedge.md",
+  "section": "Câmbio a termo",
+  "keywords": [
+   "juros"
+  ]
+ },
+ {
+  "id": "q31",
+  "split": "dev",
+  "type": "in_scope",
+  "question": "O que é o contrato futuro de dólar?",
+  "source": "08_mercado_futuro_de_dolar.md",
+  "section": "O que é o contrato futuro de dólar",
+  "keywords": [
+   "B3"
+  ]
+ },
+ {
+  "id": "q32",
+  "split": "dev",
+  "type": "in_scope",
+  "question": "O que acontece com o saldo do futuro todos os dias?",
+  "source": "08_mercado_futuro_de_dolar.md",
+  "section": "Ajuste diário",
+  "keywords": [
+   "ajuste"
+  ]
+ },
+ {
+  "id": "q33",
+  "split": "test",
+  "type": "in_scope",
+  "question": "Qual a diferença entre o contrato cheio e o mini?",
+  "source": "08_mercado_futuro_de_dolar.md",
+  "section": "Contrato cheio e contrato mini",
+  "keywords": [
+   "menor"
+  ]
+ },
+ {
+  "id": "q34",
+  "split": "dev",
+  "type": "in_scope",
+  "question": "Como o diferencial de juros entre dois países afeta a taxa futura?",
+  "source": "09_paridade_de_juros.md",
+  "section": "Diferencial de juros",
+  "keywords": [
+   "juros"
+  ]
+ },
+ {
+  "id": "q35",
+  "split": "test",
+  "type": "in_scope",
+  "question": "O que é cupom cambial?",
+  "source": "09_paridade_de_juros.md",
+  "section": "Cupom cambial",
+  "keywords": [
+   "dólar"
+  ]
+ },
+ {
+  "id": "q36",
+  "split": "dev",
+  "type": "in_scope",
+  "question": "Como comprar moeda para uma viagem internacional?",
+  "source": "10_cambio_para_pessoas_fisicas.md",
+  "section": "Viagens ao exterior",
+  "keywords": [
+   "espécie"
+  ]
+ },
+ {
+  "id": "q37",
+  "split": "test",
+  "type": "in_scope",
+  "question": "Quais meios de pagamento em moeda estrangeira uma pessoa pode usar?",
+  "source": "10_cambio_para_pessoas_fisicas.md",
+  "section": "Meios de pagamento em moeda estrangeira",
+  "keywords": [
+   "cartão"
+  ]
+ },
+ {
+  "id": "q38",
+  "split": "dev",
+  "type": "in_scope",
+  "question": "Como enviar dinheiro para um parente no exterior?",
+  "source": "10_cambio_para_pessoas_fisicas.md",
+  "section": "Remessas pessoais",
+  "keywords": [
+   "remessa"
+  ]
+ },
+ {
+  "id": "q39",
+  "split": "dev",
+  "type": "in_scope",
+  "question": "Como um importador fecha câmbio para pagar o fornecedor?",
+  "source": "11_importadores_e_exportadores.md",
+  "section": "Importador",
+  "keywords": [
+   "fatura"
+  ]
+ },
+ {
+  "id": "q40",
+  "split": "test",
+  "type": "in_scope",
+  "question": "O que o exportador faz com os dólares que recebe?",
+  "source": "11_importadores_e_exportadores.md",
+  "section": "Exportador",
+  "keywords": [
+   "vende"
+  ]
+ },
+ {
+  "id": "q41",
+  "split": "dev",
+  "type": "in_scope",
+  "question": "Qual o risco do tempo entre embarque e pagamento?",
+  "source": "11_importadores_e_exportadores.md",
+  "section": "Prazo entre embarque e pagamento",
+  "keywords": [
+   "dólar"
+  ]
+ },
+ {
+  "id": "q42",
+  "split": "dev",
+  "type": "in_scope",
+  "question": "O que faz a mesa de câmbio?",
+  "source": "12_mesa_de_operacoes.md",
+  "section": "O que faz a mesa de câmbio",
+  "keywords": [
+   "negocia"
+  ]
+ },
+ {
+  "id": "q43",
+  "split": "dev",
+  "type": "in_scope",
+  "question": "O que significa estar comprado ou vendido em dólar?",
+  "source": "12_mesa_de_operacoes.md",
+  "section": "Posição cambial",
+  "keywords": [
+   "comprado"
+  ]
+ },
+ {
+  "id": "q44",
+  "split": "test",
+  "type": "in_scope",
+  "question": "Que controles limitam o risco da mesa?",
+  "source": "12_mesa_de_operacoes.md",
+  "section": "Limites e controles",
+  "keywords": [
+   "limites"
+  ]
+ },
+ {
+  "id": "q45",
+  "split": "dev",
+  "type": "in_scope",
+  "question": "Como a mesa atualiza preços durante o dia?",
+  "source": "12_mesa_de_operacoes.md",
+  "section": "Precificação em tempo real",
+  "keywords": [
+   "interbancária"
+  ]
+ },
+ {
+  "id": "q46",
+  "split": "dev",
+  "type": "in_scope",
+  "question": "Como o banco previne lavagem de dinheiro em câmbio?",
+  "source": "13_compliance_em_cambio.md",
+  "section": "Prevenção à lavagem de dinheiro",
+  "keywords": [
+   "cliente"
+  ]
+ },
+ {
+  "id": "q47",
+  "split": "test",
+  "type": "in_scope",
+  "question": "Que sinais fazem uma operação ser considerada suspeita?",
+  "source": "13_compliance_em_cambio.md",
+  "section": "Monitoramento de operações",
+  "keywords": [
+   "alertas"
+  ]
+ },
+ {
+  "id": "q48",
+  "split": "dev",
+  "type": "in_scope",
+  "question": "A quem se comunicam as operações suspeitas?",
+  "source": "13_compliance_em_cambio.md",
+  "section": "Comunicação de operações suspeitas",
+  "keywords": [
+   "COAF"
+  ]
+ },
+ {
+  "id": "q49",
+  "split": "test",
+  "type": "in_scope",
+  "question": "O que são listas restritivas?",
+  "source": "13_compliance_em_cambio.md",
+  "section": "Sanções e listas restritivas",
+  "keywords": [
+   "sanções"
+  ]
+ },
+ {
+  "id": "o01",
+  "split": "dev",
+  "type": "out_of_scope",
+  "hard": false,
+  "question": "Qual é a receita de bolo de cenoura?"
+ },
+ {
+  "id": "o02",
+  "split": "dev",
+  "type": "out_of_scope",
+  "hard": false,
+  "question": "Quem ganhou a Copa do Mundo de 2022?"
+ },
+ {
+  "id": "o03",
+  "split": "dev",
+  "type": "out_of_scope",
+  "hard": false,
+  "question": "Como treinar uma rede neural convolucional?"
+ },
+ {
+  "id": "o04",
+  "split": "dev",
+  "type": "out_of_scope",
+  "hard": false,
+  "question": "Qual a previsão do tempo para amanhã?"
+ },
+ {
+  "id": "o05",
+  "split": "test",
+  "type": "out_of_scope",
+  "hard": false,
+  "question": "Quem é o presidente do Brasil?"
+ },
+ {
+  "id": "o06",
+  "split": "test",
+  "type": "out_of_scope",
+  "hard": false,
+  "question": "Como declarar imposto de renda de ações?"
+ },
+ {
+  "id": "o07",
+  "split": "dev",
+  "type": "out_of_scope",
+  "hard": true,
+  "question": "Qual o melhor investimento em renda fixa?"
+ },
+ {
+  "id": "o08",
+  "split": "dev",
+  "type": "out_of_scope",
+  "hard": true,
+  "question": "Qual o preço do bitcoin hoje?"
+ },
+ {
+  "id": "o09",
+  "split": "test",
+  "type": "out_of_scope",
+  "hard": true,
+  "question": "Qual a cotação do dólar hoje?"
+ },
+ {
+  "id": "o10",
+  "split": "test",
+  "type": "out_of_scope",
+  "hard": true,
+  "question": "Como funciona o Pix?"
+ },
+ {
+  "id": "o11",
+  "split": "dev",
+  "type": "out_of_scope",
+  "hard": true,
+  "question": "Qual a alíquota atual do IOF em 2026?"
+ },
+ {
+  "id": "o12",
+  "split": "test",
+  "type": "out_of_scope",
+  "hard": true,
+  "question": "Qual a taxa Selic atual?"
+ },
+ {
+  "id": "n01",
+  "split": "test",
+  "type": "in_scope",
+  "question": "Quantos reais preciso para ter um dólar e como isso se chama?",
+  "source": "01_mercado_de_cambio_basico.md",
+  "section": "O que é câmbio",
+  "keywords": [
+   "reais"
+  ],
+  "hard": false
+ },
+ {
+  "id": "n02",
+  "split": "test",
+  "type": "in_scope",
+  "question": "Por que o banco paga menos por um dólar do que cobra para vender?",
+  "source": "01_mercado_de_cambio_basico.md",
+  "section": "Cotação de compra e cotação de venda",
+  "keywords": [
+   "remunera"
+  ],
+  "hard": false
+ },
+ {
+  "id": "n03",
+  "split": "test",
+  "type": "in_scope",
+  "question": "Quem negocia no atacado entre bancos e como o varejo chega ao seu preço?",
+  "source": "01_mercado_de_cambio_basico.md",
+  "section": "Mercado interbancário e mercado de varejo",
+  "keywords": [
+   "margem"
+  ],
+  "hard": false
+ },
+ {
+  "id": "n04",
+  "split": "test",
+  "type": "in_scope",
+  "question": "Em quantos dias úteis uma compra à vista costuma ser liquidada?",
+  "source": "01_mercado_de_cambio_basico.md",
+  "section": "Prazo de liquidação",
+  "keywords": [
+   "D+2"
+  ],
+  "hard": false
+ },
+ {
+  "id": "n05",
+  "split": "test",
+  "type": "in_scope",
+  "question": "Que taxa oficial do dólar o Banco Central divulga e serve de base em contratos?",
+  "source": "02_ptax.md",
+  "section": "O que é a PTAX",
+  "keywords": [
+   "referência"
+  ],
+  "hard": false
+ },
+ {
+  "id": "n06",
+  "split": "test",
+  "type": "in_scope",
+  "question": "Quantas consultas por dia o BC faz aos dealers e como sai o fechamento?",
+  "source": "02_ptax.md",
+  "section": "Como é calculada",
+  "keywords": [
+   "média"
+  ],
+  "hard": false
+ },
+ {
+  "id": "n07",
+  "split": "test",
+  "type": "in_scope",
+  "question": "Num contrato, preciso especificar qual ponta da PTAX vale?",
+  "source": "02_ptax.md",
+  "section": "Taxa de compra e taxa de venda da PTAX",
+  "keywords": [
+   "compra"
+  ],
+  "hard": false
+ },
+ {
+  "id": "n08",
+  "split": "test",
+  "type": "in_scope",
+  "question": "Qual PTAX os contratos costumam citar para liquidar?",
+  "source": "02_ptax.md",
+  "section": "Uso prático",
+  "keywords": [
+   "vencimento"
+  ],
+  "hard": false
+ },
+ {
+  "id": "n09",
+  "split": "test",
+  "type": "in_scope",
+  "question": "Qual é a diferença entre o preço dado ao cliente e o preço de mercado, que dá lucro ao banco?",
+  "source": "03_spread_e_precificacao.md",
+  "section": "O que é spread cambial",
+  "keywords": [
+   "receita"
+  ],
+  "hard": false
+ },
+ {
+  "id": "n10",
+  "split": "test",
+  "type": "in_scope",
+  "question": "Além da taxa e do spread, o que mais entra no custo total da operação?",
+  "source": "03_spread_e_precificacao.md",
+  "section": "O que compõe o preço final",
+  "keywords": [
+   "IOF"
+  ],
+  "hard": false
+ },
+ {
+  "id": "n11",
+  "split": "test",
+  "type": "in_scope",
+  "question": "Por que valores grandes pagam spread menor?",
+  "source": "03_spread_e_precificacao.md",
+  "section": "Fatores que influenciam o spread",
+  "keywords": [
+   "escala"
+  ],
+  "hard": false
+ },
+ {
+  "id": "n12",
+  "split": "test",
+  "type": "in_scope",
+  "question": "Como o profissional descobre quanto de spread está sendo cobrado numa operação grande?",
+  "source": "03_spread_e_precificacao.md",
+  "section": "Negociação da taxa",
+  "keywords": [
+   "referência"
+  ],
+  "hard": false
+ },
+ {
+  "id": "n13",
+  "split": "test",
+  "type": "in_scope",
+  "question": "Uma empresa que capta clientes para um banco realiza a operação de câmbio por conta própria?",
+  "source": "04_correspondentes_cambiais.md",
+  "section": "Quem é o correspondente cambial",
+  "keywords": [
+   "autorizada"
+  ],
+  "hard": false
+ },
+ {
+  "id": "n14",
+  "split": "test",
+  "type": "in_scope",
+  "question": "Quem responde pelo que o correspondente faz com os clientes?",
+  "source": "04_correspondentes_cambiais.md",
+  "section": "Responsabilidade da instituição contratante",
+  "keywords": [
+   "responsável"
+  ],
+  "hard": false
+ },
+ {
+  "id": "n15",
+  "split": "test",
+  "type": "in_scope",
+  "question": "Como o correspondente forma o preço final apresentado ao cliente?",
+  "source": "04_correspondentes_cambiais.md",
+  "section": "Precificação para correspondentes",
+  "keywords": [
+   "remuneração"
+  ],
+  "hard": false
+ },
+ {
+  "id": "n16",
+  "split": "test",
+  "type": "in_scope",
+  "question": "Pode o correspondente oferecer uma taxa diferente da que o banco liberou?",
+  "source": "04_correspondentes_cambiais.md",
+  "section": "Cuidados do correspondente",
+  "keywords": [
+   "autorizadas"
+  ],
+  "hard": false
+ },
+ {
+  "id": "n17",
+  "split": "test",
+  "type": "in_scope",
+  "question": "Que documento formaliza a negociação e registra taxa, valores e data de liquidação?",
+  "source": "05_contrato_de_cambio_e_documentacao.md",
+  "section": "O que é o contrato de câmbio",
+  "keywords": [
+   "formaliza"
+  ],
+  "hard": false
+ },
+ {
+  "id": "n18",
+  "split": "test",
+  "type": "in_scope",
+  "question": "Por que é tão importante informar o motivo econômico da operação corretamente?",
+  "source": "05_contrato_de_cambio_e_documentacao.md",
+  "section": "Natureza da operação",
+  "keywords": [
+   "controle"
+  ],
+  "hard": false
+ },
+ {
+  "id": "n19",
+  "split": "test",
+  "type": "in_scope",
+  "question": "O que o banco verifica antes de fechar para evitar lavagem de dinheiro?",
+  "source": "05_contrato_de_cambio_e_documentacao.md",
+  "section": "Conheça seu cliente e origem dos recursos",
+  "keywords": [
+   "KYC"
+  ],
+  "hard": false
+ },
+ {
+  "id": "n20",
+  "split": "test",
+  "type": "in_scope",
+  "question": "Que comprovantes um banco pode pedir para uma operação ligada a um serviço contratado?",
+  "source": "05_contrato_de_cambio_e_documentacao.md",
+  "section": "Documentos comuns",
+  "keywords": [
+   "invoice"
+  ],
+  "hard": false
+ },
+ {
+  "id": "n21",
+  "split": "test",
+  "type": "in_scope",
+  "question": "Quando passou a valer em geral a lei que simplificou as regras do câmbio?",
+  "source": "06_marco_legal_do_cambio.md",
+  "section": "Lei do novo marco cambial",
+  "keywords": [
+   "2022"
+  ],
+  "hard": false
+ },
+ {
+  "id": "n22",
+  "split": "test",
+  "type": "in_scope",
+  "question": "Que órgãos detalham as regras além do que diz a lei, e que resolução do BC foi citada?",
+  "source": "06_marco_legal_do_cambio.md",
+  "section": "Quem regulamenta",
+  "keywords": [
+   "277"
+  ],
+  "hard": false
+ },
+ {
+  "id": "n23",
+  "split": "test",
+  "type": "in_scope",
+  "question": "Qualquer empresa pode fazer câmbio ou só as autorizadas pelo BC?",
+  "source": "06_marco_legal_do_cambio.md",
+  "section": "Instituições autorizadas",
+  "keywords": [
+   "autorizadas"
+  ],
+  "hard": false
+ },
+ {
+  "id": "n24",
+  "split": "test",
+  "type": "in_scope",
+  "question": "Por que um importador que paga em três meses se preocupa se o dólar subir?",
+  "source": "07_risco_cambial_e_hedge.md",
+  "section": "O que é risco cambial",
+  "keywords": [
+   "exposta"
+  ],
+  "hard": false
+ },
+ {
+  "id": "n25",
+  "split": "test",
+  "type": "in_scope",
+  "question": "Qual a desvantagem de se proteger: abre mão de ganhar se a moeda andar a favor?",
+  "source": "07_risco_cambial_e_hedge.md",
+  "section": "O que é hedge",
+  "keywords": [
+   "elimina"
+  ],
+  "hard": false
+ },
+ {
+  "id": "n26",
+  "split": "test",
+  "type": "in_scope",
+  "question": "O que é NDF e em que ele difere de um termo comum?",
+  "source": "07_risco_cambial_e_hedge.md",
+  "section": "Instrumentos de hedge",
+  "keywords": [
+   "diferença"
+  ],
+  "hard": false
+ },
+ {
+  "id": "n27",
+  "split": "test",
+  "type": "in_scope",
+  "question": "De onde vem a taxa de um negócio com data futura combinada hoje?",
+  "source": "07_risco_cambial_e_hedge.md",
+  "section": "Câmbio a termo",
+  "keywords": [
+   "juros"
+  ],
+  "hard": false
+ },
+ {
+  "id": "n28",
+  "split": "test",
+  "type": "in_scope",
+  "question": "Em que bolsa se negocia o dólar com vencimento futuro e por que ele é padronizado?",
+  "source": "08_mercado_futuro_de_dolar.md",
+  "section": "O que é o contrato futuro de dólar",
+  "keywords": [
+   "B3"
+  ],
+  "hard": false
+ },
+ {
+  "id": "n29",
+  "split": "test",
+  "type": "in_scope",
+  "question": "Como as perdas e ganhos de cada dia são acertados no futuro para não acumular?",
+  "source": "08_mercado_futuro_de_dolar.md",
+  "section": "Ajuste diário",
+  "keywords": [
+   "ajuste"
+  ],
+  "hard": false
+ },
+ {
+  "id": "n30",
+  "split": "test",
+  "type": "in_scope",
+  "question": "Que contrato é indicado para quem tem pouco capital?",
+  "source": "08_mercado_futuro_de_dolar.md",
+  "section": "Contrato cheio e contrato mini",
+  "keywords": [
+   "mini"
+  ],
+  "hard": false
+ },
+ {
+  "id": "n31",
+  "split": "test",
+  "type": "in_scope",
+  "question": "Quais perfis operam no mercado futuro e com que finalidade?",
+  "source": "08_mercado_futuro_de_dolar.md",
+  "section": "Quem usa",
+  "keywords": [
+   "especular"
+  ],
+  "hard": false
+ },
+ {
+  "id": "n32",
+  "split": "test",
+  "type": "in_scope",
+  "question": "Se o juro em reais é maior que o em dólar, o dólar futuro tende a ficar acima ou abaixo do à vista?",
+  "source": "09_paridade_de_juros.md",
+  "section": "Diferencial de juros",
+  "keywords": [
+   "maior"
+  ],
+  "hard": false
+ },
+ {
+  "id": "n33",
+  "split": "test",
+  "type": "in_scope",
+  "question": "O que impede, em teoria, ganhar sem risco aplicando em outra moeda com proteção a termo?",
+  "source": "09_paridade_de_juros.md",
+  "section": "Paridade coberta de juros",
+  "keywords": [
+   "arbitragem"
+  ],
+  "hard": false
+ },
+ {
+  "id": "n34",
+  "split": "test",
+  "type": "in_scope",
+  "question": "Como se chama a taxa de juros em dólar embutida no câmbio futuro?",
+  "source": "09_paridade_de_juros.md",
+  "section": "Cupom cambial",
+  "keywords": [
+   "cupom"
+  ],
+  "hard": false
+ },
+ {
+  "id": "n35",
+  "split": "test",
+  "type": "in_scope",
+  "question": "Que cotação paga o viajante ao comprar dólar em espécie?",
+  "source": "10_cambio_para_pessoas_fisicas.md",
+  "section": "Viagens ao exterior",
+  "keywords": [
+   "venda"
+  ],
+  "hard": false
+ },
+ {
+  "id": "n36",
+  "split": "test",
+  "type": "in_scope",
+  "question": "Em que momento a taxa fica definida no cartão pré-pago?",
+  "source": "10_cambio_para_pessoas_fisicas.md",
+  "section": "Meios de pagamento em moeda estrangeira",
+  "keywords": [
+   "carregado"
+  ],
+  "hard": false
+ },
+ {
+  "id": "n37",
+  "split": "test",
+  "type": "in_scope",
+  "question": "O que é preciso informar para mandar dinheiro a um parente no exterior?",
+  "source": "10_cambio_para_pessoas_fisicas.md",
+  "section": "Remessas pessoais",
+  "keywords": [
+   "beneficiário"
+  ],
+  "hard": false
+ },
+ {
+  "id": "n38",
+  "split": "test",
+  "type": "in_scope",
+  "question": "Que documento o importador apresenta ao fechar câmbio para pagar o fornecedor?",
+  "source": "11_importadores_e_exportadores.md",
+  "section": "Importador",
+  "keywords": [
+   "fatura"
+  ],
+  "hard": false
+ },
+ {
+  "id": "n39",
+  "split": "test",
+  "type": "in_scope",
+  "question": "Quando o dólar sobe, o exportador recebe mais ou menos reais ao vender suas divisas?",
+  "source": "11_importadores_e_exportadores.md",
+  "section": "Exportador",
+  "keywords": [
+   "mais"
+  ],
+  "hard": false
+ },
+ {
+  "id": "n40",
+  "split": "test",
+  "type": "in_scope",
+  "question": "Por que empresas contratam proteção durante o tempo entre embarque e pagamento?",
+  "source": "11_importadores_e_exportadores.md",
+  "section": "Prazo entre embarque e pagamento",
+  "keywords": [
+   "fixar"
+  ],
+  "hard": false
+ },
+ {
+  "id": "n41",
+  "split": "test",
+  "type": "in_scope",
+  "question": "Que área da instituição define taxas, executa compras e vendas e cuida do risco restante?",
+  "source": "12_mesa_de_operacoes.md",
+  "section": "O que faz a mesa de câmbio",
+  "keywords": [
+   "mesa"
+  ],
+  "hard": false
+ },
+ {
+  "id": "n42",
+  "split": "test",
+  "type": "in_scope",
+  "question": "O que significa estar comprado em dólar?",
+  "source": "12_mesa_de_operacoes.md",
+  "section": "Posição cambial",
+  "keywords": [
+   "subir"
+  ],
+  "hard": false
+ },
+ {
+  "id": "n43",
+  "split": "test",
+  "type": "in_scope",
+  "question": "Quem confere se as operações da mesa respeitam os limites definidos?",
+  "source": "12_mesa_de_operacoes.md",
+  "section": "Limites e controles",
+  "keywords": [
+   "independentes"
+  ],
+  "hard": false
+ },
+ {
+  "id": "n44",
+  "split": "test",
+  "type": "in_scope",
+  "question": "Por quanto tempo vale uma cotação passada a um cliente?",
+  "source": "12_mesa_de_operacoes.md",
+  "section": "Precificação em tempo real",
+  "keywords": [
+   "instantes"
+  ],
+  "hard": false
+ },
+ {
+  "id": "n45",
+  "split": "test",
+  "type": "in_scope",
+  "question": "Por que o mercado de câmbio é considerado sensível à lavagem?",
+  "source": "13_compliance_em_cambio.md",
+  "section": "Prevenção à lavagem de dinheiro",
+  "keywords": [
+   "países"
+  ],
+  "hard": false
+ },
+ {
+  "id": "n46",
+  "split": "test",
+  "type": "in_scope",
+  "question": "Quais padrões de transação geram alertas nos sistemas das instituições?",
+  "source": "13_compliance_em_cambio.md",
+  "section": "Monitoramento de operações",
+  "keywords": [
+   "alertas"
+  ],
+  "hard": false
+ },
+ {
+  "id": "n47",
+  "split": "test",
+  "type": "in_scope",
+  "question": "A quem a instituição reporta indícios de crime e o cliente é avisado?",
+  "source": "13_compliance_em_cambio.md",
+  "section": "Comunicação de operações suspeitas",
+  "keywords": [
+   "COAF"
+  ],
+  "hard": false
+ },
+ {
+  "id": "n48",
+  "split": "test",
+  "type": "in_scope",
+  "question": "O que fazer se o cliente consta numa lista de sanções?",
+  "source": "13_compliance_em_cambio.md",
+  "section": "Sanções e listas restritivas",
+  "keywords": [
+   "recusada"
+  ],
+  "hard": false
+ },
+ {
+  "id": "no01",
+  "split": "test",
+  "type": "out_of_scope",
+  "question": "Qual a previsão do dólar para o fim do ano?",
+  "hard": true
+ },
+ {
+  "id": "no02",
+  "split": "test",
+  "type": "out_of_scope",
+  "question": "Como declarar criptomoedas no imposto de renda?",
+  "hard": false
+ },
+ {
+  "id": "no03",
+  "split": "test",
+  "type": "out_of_scope",
+  "question": "Qual a alíquota atual do IOF sobre compra de moeda em espécie?",
+  "hard": true
+ },
+ {
+  "id": "no04",
+  "split": "test",
+  "type": "out_of_scope",
+  "question": "Qual a melhor receita de pão de queijo?",
+  "hard": false
+ },
+ {
+  "id": "no05",
+  "split": "test",
+  "type": "out_of_scope",
+  "question": "Qual é o melhor banco para abrir conta digital?",
+  "hard": false
+ },
+ {
+  "id": "no06",
+  "split": "test",
+  "type": "out_of_scope",
+  "question": "Como funciona o financiamento imobiliário na Caixa?",
+  "hard": false
+ },
+ {
+  "id": "no07",
+  "split": "test",
+  "type": "out_of_scope",
+  "question": "Qual o valor da PTAX de ontem?",
+  "hard": true
+ },
+ {
+  "id": "no08",
+  "split": "test",
+  "type": "out_of_scope",
+  "question": "Como investir em ações da B3 pelo celular?",
+  "hard": false
+ },
+ {
+  "id": "no09",
+  "split": "test",
+  "type": "out_of_scope",
+  "question": "Qual a taxa Selic hoje?",
+  "hard": true
+ },
+ {
+  "id": "no10",
+  "split": "test",
+  "type": "out_of_scope",
+  "question": "Quanto custa enviar dinheiro pelo Wise?",
+  "hard": true
+ }
+]
